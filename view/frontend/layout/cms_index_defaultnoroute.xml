@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Magemagic_Custom404::css/custom404.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <referenceBlock name="default_no_route" remove="true"/>
+            <block class="Magemagic\Custom404\Block\Content"
+                   name="magemagic.custom404"
+                   template="Magemagic_Custom404::content.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

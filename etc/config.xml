@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <magemagic_custom404>
+            <general>
+                <enabled>1</enabled>
+                <title>Oops! Page not found</title>
+                <subtitle>The page you are looking for doesn't exist or has been moved.</subtitle>
+                <show_search>1</show_search>
+                <home_button_text>Go to Homepage</home_button_text>
+                <home_button_url/>
+            </general>
+            <links>
+                <show_links>1</show_links>
+                <links_title>Browse popular categories</links_title>
+                <count>6</count>
+            </links>
+            <suggestions>
+                <show_products>1</show_products>
+                <products_title>You might like these</products_title>
+                <source>newest</source>
+                <category_id/>
+                <count>4</count>
+            </suggestions>
+        </magemagic_custom404>
+    </default>
+</config>

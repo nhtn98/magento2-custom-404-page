@@ -1,0 +1,96 @@
+<?php
+/**
+ * Magemagic_Custom404
+ *
+ * @var \Magemagic\Custom404\Block\Content $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+declare(strict_types=1);
+?>
+<div class="mg404">
+    <div class="mg404__hero">
+        <div class="mg404__code" aria-hidden="true">404</div>
+        <h1 class="mg404__title"><?= $escaper->escapeHtml($block->getTitle()) ?></h1>
+
+        <?php if (!$block->isEnabled()): ?>
+            <p class="mg404__subtitle">
+                <?= $escaper->escapeHtml(__('The page you requested was not found.')) ?>
+            </p>
+            <a class="action primary mg404__home" href="<?= $escaper->escapeUrl($block->getHomeButtonUrl()) ?>">
+                <span><?= $escaper->escapeHtml($block->getHomeButtonText()) ?></span>
+            </a>
+            <?php return; ?>
+        <?php endif; ?>
+
+        <?php if ($block->getSubtitle() !== ''): ?>
+            <p class="mg404__subtitle"><?= $escaper->escapeHtml($block->getSubtitle()) ?></p>
+        <?php endif; ?>
+
+        <?php if ($block->isShowSearch()): ?>
+            <form class="mg404__search" action="<?= $escaper->escapeUrl($block->getSearchActionUrl()) ?>" method="get">
+                <input type="text"
+                       name="q"
+                       class="mg404__search-input"
+                       placeholder="<?= $escaper->escapeHtmlAttr(__('Search our store...')) ?>"
+                       aria-label="<?= $escaper->escapeHtmlAttr(__('Search')) ?>"
+                       maxlength="128"/>
+                <button type="submit" class="action primary mg404__search-btn">
+                    <span><?= $escaper->escapeHtml(__('Search')) ?></span>
+                </button>
+            </form>
+        <?php endif; ?>
+
+        <a class="action primary mg404__home" href="<?= $escaper->escapeUrl($block->getHomeButtonUrl()) ?>">
+            <span><?= $escaper->escapeHtml($block->getHomeButtonText()) ?></span>
+        </a>
+    </div>
+
+    <?php $links = $block->getCategoryLinks(); ?>
+    <?php if ($links): ?>
+        <div class="mg404__section mg404__links">
+            <?php if ($block->getLinksTitle() !== ''): ?>
+                <h2 class="mg404__section-title"><?= $escaper->escapeHtml($block->getLinksTitle()) ?></h2>
+            <?php endif; ?>
+            <ul class="mg404__link-list">
+                <?php foreach ($links as $link): ?>
+                    <li>
+                        <a href="<?= $escaper->escapeUrl($link['url']) ?>">
+                            <?= $escaper->escapeHtml($link['name']) ?>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php endif; ?>
+
+    <?php $products = $block->getSuggestedProducts(); ?>
+    <?php if ($products): ?>
+        <div class="mg404__section mg404__products">
+            <?php if ($block->getProductsTitle() !== ''): ?>
+                <h2 class="mg404__section-title"><?= $escaper->escapeHtml($block->getProductsTitle()) ?></h2>
+            <?php endif; ?>
+            <ul class="mg404__product-grid">
+                <?php foreach ($products as $product): ?>
+                    <li class="mg404__product">
+                        <a class="mg404__product-link" href="<?= $escaper->escapeUrl($product['url']) ?>">
+                            <?php if ($product['image'] !== ''): ?>
+                                <span class="mg404__product-image">
+                                    <img src="<?= $escaper->escapeUrl($product['image']) ?>"
+                                         alt="<?= $escaper->escapeHtmlAttr($product['name']) ?>"
+                                         loading="lazy"/>
+                                </span>
+                            <?php endif; ?>
+                            <span class="mg404__product-name"><?= $escaper->escapeHtml($product['name']) ?></span>
+                            <span class="mg404__product-price">
+                                <?php if ($product['discount']): ?>
+                                    <span class="mg404__product-old"><?= /* @noEscape */ $product['regular'] ?></span>
+                                <?php endif; ?>
+                                <span class="mg404__product-final"><?= /* @noEscape */ $product['price'] ?></span>
+                            </span>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php endif; ?>
+</div>

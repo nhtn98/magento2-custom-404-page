@@ -1,0 +1,111 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="magemagic" translate="label" sortOrder="400">
+            <label>Magemagic</label>
+        </tab>
+        <section id="magemagic_custom404" translate="label" type="text" sortOrder="40"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Custom 404 Page</label>
+            <tab>magemagic</tab>
+            <resource>Magemagic_Custom404::config</resource>
+
+            <group id="general" translate="label" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Enhanced 404 Content</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>When off, a minimal not-found page is shown. Disable the module itself to restore Magento's default no-route page.</comment>
+                </field>
+                <field id="title" translate="label" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Heading</label>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="subtitle" translate="label" type="textarea" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Message</label>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="show_search" translate="label" type="select" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Search Box</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="home_button_text" translate="label" type="text" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Home Button Text</label>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="home_button_url" translate="label comment" type="text" sortOrder="60"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Home Button URL</label>
+                    <comment>Leave empty for the store home page. Relative (e.g. sale.html) or absolute URL.</comment>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+            </group>
+
+            <group id="links" translate="label" type="text" sortOrder="20"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Popular Category Links</label>
+                <field id="show_links" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Category Links</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="links_title" translate="label" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Links Title</label>
+                    <depends><field id="show_links">1</field></depends>
+                </field>
+                <field id="count" translate="label" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Number of Categories</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <depends><field id="show_links">1</field></depends>
+                </field>
+            </group>
+
+            <group id="suggestions" translate="label" type="text" sortOrder="30"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Suggested Products</label>
+                <field id="show_products" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Suggested Products</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="products_title" translate="label" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Products Title</label>
+                    <depends><field id="show_products">1</field></depends>
+                </field>
+                <field id="source" translate="label" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Source</label>
+                    <source_model>Magemagic\Custom404\Model\Config\Source\ProductSource</source_model>
+                    <depends><field id="show_products">1</field></depends>
+                </field>
+                <field id="category_id" translate="label comment" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Category ID</label>
+                    <comment>Used when Source is "From a specific category".</comment>
+                    <validate>validate-digits</validate>
+                    <depends>
+                        <field id="show_products">1</field>
+                        <field id="source">category</field>
+                    </depends>
+                </field>
+                <field id="count" translate="label" type="text" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Number of Products</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <depends><field id="show_products">1</field></depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
