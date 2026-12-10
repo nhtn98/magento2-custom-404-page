@@ -6,7 +6,7 @@ shopping) instead of bouncing.
 
 ![Magento](https://img.shields.io/badge/Magento-2.4.x-orange)
 ![PHP](https://img.shields.io/badge/PHP-8.1%20%7C%208.2%20%7C%208.3-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
+![License](https://img.shields.io/badge/license-Proprietary-blue)
 
 ## Features
 
@@ -94,4 +94,4 @@ To fully restore Magento's original no-route page, disable the module
 
 ## License
 
-[MIT](LICENSE) — free to use, modify and distribute.
+[Proprietary](LICENSE) — free to download and use under the Magemagic License Agreement; redistribution is not permitted.

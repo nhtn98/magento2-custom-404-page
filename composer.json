@@ -2,7 +2,7 @@
     "name": "magemagic/module-custom-404-page",
     "description": "Custom 404 Page for Magento 2: replace the default not-found page with a configurable one — heading, message, search box, popular category links and suggested products.",
     "type": "magento2-module",
-    "license": "MIT",
+    "license": "proprietary",
     "keywords": [
         "magento2",
         "404",

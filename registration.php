@@ -3,7 +3,7 @@
  * Magemagic_Custom404
  *
  * @author    Magemagic
- * @license   MIT
+ * @license   Proprietary
  */
 declare(strict_types=1);
 
